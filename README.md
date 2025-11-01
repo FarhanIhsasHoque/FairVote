@@ -26,4 +26,5 @@ validation logic and separation of concerns—skills I want to strengthen for my
 - As an **admin**, I want the system to **reject a second ballot from the same voter**.
 - As an **admin**, I want to **count votes per constituency** and **see the winner** for each one and 
 - maybe create an overall result.
-
+- As a **user**, I want the option to save the entire state of the application to a file.
+- As a **user**, I want the option to load the entire state of the application from a file and resume exactly where I left off. 
