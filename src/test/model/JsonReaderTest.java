@@ -1,8 +1,6 @@
 package model;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
-import model.Constituency;
-import model.Candidate;
 import persistence.JsonReader;
 
 import org.junit.jupiter.api.Test;
