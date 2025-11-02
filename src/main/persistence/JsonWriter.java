@@ -2,17 +2,17 @@ package persistence;
 
 // Code modeled after the JsonSerializationDemo sample project(WorkRoom)
 
-
 import org.json.JSONObject;
 
+import java.io.FileWriter;
 import java.io.IOException;
-
 
 // Represents a writer that writes JSON representation of fairvote to file
 
 public class JsonWriter {
 
     private final String destination;
+    private FileWriter writer;
 
     /**
      * REQUIRES: destination is a relative path under ./data (e.g.,
@@ -29,7 +29,7 @@ public class JsonWriter {
      * cannot be opened
      */
     public void open() throws IOException {
-        // stub
+        writer = new FileWriter(destination);
     }
 
     /**
@@ -39,7 +39,7 @@ public class JsonWriter {
      * throws IOException if a write error occurs
      */
     public void write(JSONObject jsonObject) throws IOException {
-        // stub
+        writer.write(jsonObject.toString(4));
     }
 
     /**
@@ -48,6 +48,8 @@ public class JsonWriter {
      * close errors
      */
     public void close() throws IOException {
-        // stub
+        if (writer != null) {
+            writer.close();
+        }
     }
 }
