@@ -7,7 +7,12 @@ import model.Voter;
 import java.util.Map;
 import java.util.Scanner;
 
+import persistence.JsonWriter;
+import persistence.JsonReader;
+import java.io.IOException;
+
 public class FairVoteApp {
+    private static final String JSON_STORE = "./data/fairvote.json";
     private Constituency con;
     private Scanner input;
 
@@ -51,6 +56,10 @@ public class FairVoteApp {
             doCastVote();
         } else if (command.equals("s")) {
             doShowResults();
+        } else if (command.equals("v")) {
+            doSave();
+        } else if (command.equals("o")) {
+            doLoad();
         } else {
             System.out.println("Selection not valid...");
         }
@@ -78,6 +87,8 @@ public class FairVoteApp {
         System.out.println("\tr -> register voter");
         System.out.println("\tc -> cast vote");
         System.out.println("\ts -> show results");
+        System.out.println("\tv -> save data");
+        System.out.println("\to -> load data");
         System.out.println("\tq -> quit");
     }
 
@@ -133,60 +144,61 @@ public class FairVoteApp {
         }
     }
 
-// MODIFIES: this
-// EFFECTS: casts a vote (one per voter) if voter & candidate are valid
-private void doCastVote() {
-    var list = con.getCandidates();
-    if (list.isEmpty()) {
-        System.out.println("No candidates to vote for.");
-        return;
+    // MODIFIES: this
+    // EFFECTS: casts a vote (one per voter) if voter & candidate are valid
+    private void doCastVote() {
+        var list = con.getCandidates();
+        if (list.isEmpty()) {
+            System.out.println("No candidates to vote for.");
+            return;
+        }
+
+        Integer voterId = promptValidVoterId();
+        if (voterId == null) {
+            return; // message already printed
+        }
+
+        Candidate selected = promptCandidateSelection(list);
+        if (selected == null) {
+            return; // message already printed
+        }
+
+        boolean ok = con.castVote(voterId, selected);
+        System.out.println(ok ? "Vote recorded. Thank you!"
+                : "Vote failed (check: registered? candidate exists? already voted?).");
     }
 
-    Integer voterId = promptValidVoterId();
-    if (voterId == null) {
-        return; // message already printed
+    // EFFECTS: asks for voter id; returns id if valid (>0), otherwise prints error
+    // and returns null
+    private Integer promptValidVoterId() {
+        System.out.print("Your voter id: ");
+        Integer voterId = safeNextInt();
+        if (voterId == null || voterId <= 0) {
+            System.out.println("Invalid id.");
+            clearLine();
+            return null;
+        }
+        return voterId;
     }
 
-    Candidate selected = promptCandidateSelection(list);
-    if (selected == null) {
-        return; // message already printed
+    // EFFECTS: prints candidate list and returns chosen candidate; null if invalid
+    // choice
+    private Candidate promptCandidateSelection(java.util.List<Candidate> list) {
+        System.out.println("Choose candidate number:");
+        int i = 1;
+        for (Candidate c : list) {
+            System.out.println("\t" + i + ") " + c.label());
+            i++;
+        }
+        System.out.print("Number: ");
+        Integer choice = safeNextInt();
+        if (choice == null || choice < 1 || choice > list.size()) {
+            System.out.println("Invalid candidate number.");
+            clearLine();
+            return null;
+        }
+        return list.get(choice - 1);
     }
-
-    boolean ok = con.castVote(voterId, selected);
-    System.out.println(ok ? "Vote recorded. Thank you!"
-                          : "Vote failed (check: registered? candidate exists? already voted?).");
-}
-
-// EFFECTS: asks for voter id; returns id if valid (>0), otherwise prints error and returns null
-private Integer promptValidVoterId() {
-    System.out.print("Your voter id: ");
-    Integer voterId = safeNextInt();
-    if (voterId == null || voterId <= 0) {
-        System.out.println("Invalid id.");
-        clearLine();
-        return null;
-    }
-    return voterId;
-}
-
-// EFFECTS: prints candidate list and returns chosen candidate; null if invalid choice
-private Candidate promptCandidateSelection(java.util.List<Candidate> list) {
-    System.out.println("Choose candidate number:");
-    int i = 1;
-    for (Candidate c : list) {
-        System.out.println("\t" + i + ") " + c.label());
-        i++;
-    }
-    System.out.print("Number: ");
-    Integer choice = safeNextInt();
-    if (choice == null || choice < 1 || choice > list.size()) {
-        System.out.println("Invalid candidate number.");
-        clearLine();
-        return null;
-    }
-    return list.get(choice - 1);
-}
-
 
     // EFFECTS: prints results as Label -> count
     private void doShowResults() {
@@ -220,5 +232,26 @@ private Candidate promptCandidateSelection(java.util.List<Candidate> list) {
             input.nextLine();
         }
     }
-}
 
+    private void doSave() {
+        JsonWriter writer = new JsonWriter(JSON_STORE);
+        try {
+            writer.open();
+            writer.write(con.toJson());
+            writer.close();
+            System.out.println("Data saved to " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    private void doLoad() {
+        JsonReader reader = new JsonReader(JSON_STORE);
+        try {
+            con = reader.read();
+            System.out.println("Data loaded successfully from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+}
