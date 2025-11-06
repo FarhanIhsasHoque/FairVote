@@ -23,13 +23,13 @@ public class JsonReaderTest {
     void testReadTypical() throws Exception {
         String path = "./data/test-read-typical.json";
         write(path,
-                "{\n" +
-                        "  \"name\": \"Downtown\",\n" +
-                        "  \"candidates\": [\n" +
-                        "    { \"name\": \"Nazif\",  \"party\": \"BAL\" },\n" +
-                        "    { \"name\": \"Farhan\", \"party\": \"BNP\" }\n" +
-                        "  ]\n" + // voters and votes are optional; omitted here
-                        "}\n");
+                "{\n"
+                        + "  \"name\": \"Downtown\",\n"
+                        + "  \"candidates\": [\n"
+                        + "    { \"name\": \"Nazif\",  \"party\": \"BAL\" },\n"
+                        + "    { \"name\": \"Farhan\", \"party\": \"BNP\" }\n"
+                        + "  ]\n" // voters and votes are optional; omitted here
+                        + "}\n");
 
         JsonReader reader = new JsonReader(path);
         Constituency c = reader.read();
@@ -46,10 +46,10 @@ public class JsonReaderTest {
     void testReadEmptyCandidates() throws Exception {
         String path = "./data/test-read-empty.json";
         write(path,
-                "{\n" +
-                        "  \"name\": \"Empty\",\n" +
-                        "  \"candidates\": []\n" +
-                        "}\n");
+                "{\n" 
+                        + "  \"name\": \"Empty\",\n" 
+                        + "  \"candidates\": []\n" 
+                        + "}\n");
 
         JsonReader reader = new JsonReader(path);
         Constituency c = reader.read();

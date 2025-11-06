@@ -33,7 +33,7 @@ class ConstituencyTest {
     }
 
     @Test
-    void testRegisterMultipleVoters_DuplicateIdRejected() {
+    void testRegisterMultipleVoters() {
         assertTrue(con.registerVoter(new Voter(1, "Ayesha")));
         assertTrue(con.registerVoter(new Voter(2, "Rayhan")));
         assertFalse(con.registerVoter(new Voter(1, "Duplicate"))); // same id
