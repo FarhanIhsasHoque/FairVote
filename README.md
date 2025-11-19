@@ -28,3 +28,26 @@ validation logic and separation of concerns—skills I want to strengthen for my
 - maybe create an overall result.
 - As a **user**, I want the option to save the entire state of the application to a file.
 - As a **user**, I want the option to load the entire state of the application from a file and resume exactly where I left off. 
+
+
+# Instructions for End User
+
+### • We can generate the first required action related to the user story "adding multiple Xs to a Y" by…
+Clicking the **"Add Candidate"** button in the GUI.  
+This allows you to add multiple **Candidates (X)** to the selected **Constituency (Y)**.
+
+### • We can generate the second required action related to the user story "adding multiple Xs to a Y" by…
+Clicking the **"Add Voter"** button.  
+This allows you to add multiple **Voters (X)** to the selected **Constituency (Y)**.
+
+### • We can locate my visual component by…
+Opening the **Vote Chart/result** inside the GUI (press the **"Show Chart/result"** button).  
+The bar chart displays all candidates and their current votes.
+
+### • We can save the state of my application by…
+Clicking the **"Save Constituencies"** button.  
+This writes all constituencies, voters, candidates, and vote tallies to the JSON file.
+
+### • We can reload the state of my application by…
+Clicking the **"Load Constituencies"** button.  
+This loads all saved constituencies and restores voters, candidates, and votes exactly as they were before.
