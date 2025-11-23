@@ -1,0 +1,31 @@
+{
+    "votedIds": [
+        1,
+        2
+    ],
+    "candidates": [
+        {
+            "name": "c1",
+            "party": "p1"
+        },
+        {
+            "name": "c2",
+            "party": "p2"
+        }
+    ],
+    "voters": [
+        {
+            "name": "v1",
+            "id": 1
+        },
+        {
+            "name": "v2",
+            "id": 2
+        }
+    ],
+    "name": "CON3",
+    "votes": {
+        "c2 (p2)": 1,
+        "c1 (p1)": 1
+    }
+}

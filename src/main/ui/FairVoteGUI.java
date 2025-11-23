@@ -16,6 +16,10 @@ import java.nio.file.Path;
 import java.util.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import model.Event;
+import model.EventLog;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 // Represents the main GUI window for the FairVote application.
 // Allows the user to manage constituencies, candidates, voters,
@@ -43,6 +47,15 @@ public class FairVoteGUI extends JFrame {
         initDataDir();
         selectOrCreateConstituency();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Effects: prints all logged events to console when the window is closing
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLogOnExit();
+            }
+        });
+
         setSize(900, 600);
         setLayout(new BorderLayout());
         getContentPane().setBackground(new Color(248, 249, 250));
@@ -664,4 +677,12 @@ public class FairVoteGUI extends JFrame {
             g2.drawString(voteCount + " votes", marginLeft + chartWidth + 10, y + barHeight / 2 + 4);
         }
     }
+
+    // EFFECTS: prints all events in the EventLog to the console
+    private void printEventLogOnExit() {
+        for (Event e : EventLog.getInstance()) {
+            System.out.println(e.toString());
+        }
+    }
+
 }

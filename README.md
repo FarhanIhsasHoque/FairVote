@@ -51,3 +51,34 @@ This writes all constituencies, voters, candidates, and vote tallies to the JSON
 ### • We can reload the state of my application by…
 Clicking the **"Load Constituencies"** button.  
 This loads all saved constituencies and restores voters, candidates, and votes exactly as they were before.
+
+
+
+## Phase 4: Task 2
+
+In Phase 4, I added event logging using the **"Event"** and **"EventLog"** classes from the Alarm System example.  
+Key model actions now log events:
+
+- creating a Constituency
+- adding a Candidate to a Constituency
+- registering a Voter
+- casting a vote
+
+When a user closes the GUI window, the application prints all events that occurred since startup.
+
+A representative sample of the events logged during one run of the program is shown below:
+
+Sat Nov 22 16:07:21 PST 2025
+Constituency created: "CON3"
+Sat Nov 22 16:07:41 PST 2025
+Candidate added to "CON3": c1 (p1)
+Sat Nov 22 16:07:48 PST 2025
+Candidate added to "CON3": c2 (p2)
+Sat Nov 22 16:07:58 PST 2025
+Voter registered in "CON3": id=1, name="v1"
+Sat Nov 22 16:08:04 PST 2025
+Voter registered in "CON3": id=2, name="v2"
+Sat Nov 22 16:08:10 PST 2025
+Vote cast in "CON3": voterId=1 -> c1 (p1)
+Sat Nov 22 16:08:16 PST 2025
+Vote cast in "CON3": voterId=2 -> c2 (p2)
