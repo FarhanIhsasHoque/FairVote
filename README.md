@@ -82,3 +82,11 @@ Sat Nov 22 16:08:10 PST 2025
 Vote cast in "CON3": voterId=1 -> c1 (p1)
 Sat Nov 22 16:08:16 PST 2025
 Vote cast in "CON3": voterId=2 -> c2 (p2)
+
+
+## Phase 4: Task 3
+
+My UML class diagram shows a relatively simple, hierarchical design centered on the `Constituency` class, which aggregates both `Candidate` and `Voter` objects. The GUI (`FairVoteGUI`) acts as the main coordinator in the system: it interacts with the model, triggers updates, and works with the persistence layer (`JsonReader` and `JsonWriter`) to load and save application state. The `Event` and `EventLog` classes form a separate logging subsystem that is shared across the application but remains independent from the election logic. The directional arrows in the diagram reflect these unidirectional dependencies clearly—for example, `Constituency` knows about its `Candidate` and `Voter` objects, while those classes do not reference the `Constituency` back.
+
+If I had more time to refactor, I would improve the separation of concerns between the GUI and the model. Currently, `FairVoteGUI` directly manipulates the `Constituency` and also manages persistence, which gives the GUI too many responsibilities. Introducing a controller or service layer (such as an `ElectionManager`) would centralize the application logic in one place. The GUI would simply request operations from the controller, which would then update the model and handle reading or writing JSON. This would reduce coupling, improve testability and make the overall design easier to modify or extend without introducing new features.
+
